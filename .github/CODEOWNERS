@@ -1,0 +1,85 @@
+# CODEOWNERS for ServerWatch Analyzer
+#
+# This file defines code ownership for different parts of the repository.
+# The order is important: the last matching pattern takes precedence.
+#
+# Documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# =============================================================================
+# Global Default Owner
+# =============================================================================
+# All files default to the main maintainer unless overridden below
+* @jfheinrich
+
+# =============================================================================
+# Critical Infrastructure & Security
+# =============================================================================
+# GitHub configuration files require extra scrutiny
+/.github/ @jfheinrich
+/.github/workflows/ @jfheinrich
+/.github/dependabot.yml @jfheinrich
+/.github/CODEOWNERS @jfheinrich
+
+# Security and dependency management
+/.pre-commit-config.yaml @jfheinrich
+/.secrets.baseline @jfheinrich
+/pyproject.toml @jfheinrich
+/requirements*.txt @jfheinrich
+/requirements*.lock @jfheinrich
+
+# Development container configuration
+/.devcontainer/ @jfheinrich
+/.vscode/ @jfheinrich
+
+# =============================================================================
+# Build and Release Management
+# =============================================================================
+# Build configuration and release processes
+/Makefile @jfheinrich
+/setup.cfg @jfheinrich
+/install.sh @jfheinrich
+/setup-serverwatch.sh @jfheinrich
+
+# =============================================================================
+# Core Application Code
+# =============================================================================
+# Main source code - requires careful review
+/src/ @jfheinrich
+
+# Core analyzer module - critical component
+/src/serverwatch_analyzer/ @jfheinrich
+
+# =============================================================================
+# Testing and Quality Assurance
+# =============================================================================
+# Test files - important for maintaining quality
+/tests/ @jfheinrich
+
+# =============================================================================
+# Documentation
+# =============================================================================
+# Documentation files
+/README.md @jfheinrich
+/CHANGELOG.md @jfheinrich
+/CONTRIBUTING.md @jfheinrich
+/LICENSE @jfheinrich
+/docs/ @jfheinrich
+
+# GitHub documentation
+/GITHUB_REQUIRED_CHECKS.md @jfheinrich
+
+# =============================================================================
+# Examples and Demos
+# =============================================================================
+# Example code - can be more permissive
+/examples/ @jfheinrich
+
+# =============================================================================
+# Configuration Files
+# =============================================================================
+# Editor and tool configurations
+/.editorconfig @jfheinrich
+/.gitignore @jfheinrich
+/.markdownlint.json @jfheinrich
+/.markdownlint.yaml @jfheinrich
+/.python-version @jfheinrich
