@@ -149,7 +149,7 @@ package-check: validate-build test lint type-check
 # ==========================================
 
 test:
-	python -m pytest tests/ -v --cov=src/serverwatch_analyzer --cov-branch --cov-report=html --cov-report=term --cov-report=xml --cov-report=lcov:cov.info
+	python -m pytest tests/ -v --cov=src/psono_console --cov-branch --cov-report=html --cov-report=term --cov-report=xml --cov-report=lcov:cov.info
 
 test-persist:
 	@echo "🧪 Testing DevContainer persistence setup..."
@@ -180,7 +180,7 @@ test-python-version:
 		.venv-test-$(VERSION)/bin/pip install -e ".[dev]"; \
 		.venv-test-$(VERSION)/bin/python -c "import sys; print(f'Python version: {sys.version}')"; \
 		.venv-test-$(VERSION)/bin/pytest tests/ -v; \
-		.venv-test-$(VERSION)/bin/python -c "from serverwatch_analyzer import ServerAnalyzer, ReportGenerator; print('✓ Package imports successfully')"; \
+		.venv-test-$(VERSION)/bin/python -c "from psono_console import PsonoConsole; print('✓ Package imports successfully')"; \
 		echo "✓ Python $(VERSION) compatibility test passed!"; \
 		echo "Cleaning up test environment..."; \
 		rm -rf .venv-test-$(VERSION); \
@@ -196,7 +196,7 @@ test-python-version:
 	.venv-test-$(VERSION)/bin/pip install -e ".[dev]"; \
 	.venv-test-$(VERSION)/bin/python -c "import sys; print(f'Python version: {sys.version}')"; \
 	.venv-test-$(VERSION)/bin/pytest tests/ -v; \
-	.venv-test-$(VERSION)/bin/python -c "from serverwatch_analyzer import ServerAnalyzer, ReportGenerator; print('✓ Package imports successfully')"; \
+	.venv-test-$(VERSION)/bin/python -c "from psono_console import PsonoConsole; print('✓ Package imports successfully')"; \
 	echo "✓ Python $(VERSION) compatibility test passed!"; \
 	echo "Cleaning up test environment..."; \
 	rm -rf .venv-test-$(VERSION)
@@ -209,19 +209,19 @@ test-all-python-versions:
 	@echo "✅ All Python versions tested successfully!"
 
 type-check:
-	mypy src/serverwatch_analyzer
+	mypy src/psono_console
 
 # ==========================================
 # Group: Code Quality
 # ==========================================
 
 lint:
-	flake8 src/serverwatch_analyzer tests/
-	pylint src/serverwatch_analyzer tests/
+	flake8 src/psono_console tests/
+	pylint src/psono_console tests/
 
 format:
-	black src/serverwatch_analyzer tests/
-	isort src/serverwatch_analyzer tests/
+	black src/psono_console tests/
+	isort src/psono_console tests/
 
 # Check all code quality tools
 check: format lint type-check test
@@ -280,4 +280,3 @@ ci: format lint type-check test
 # ==========================================
 # Group: Examples
 # ==========================================
-

@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# ServerWatch Development Environment Activation Script
+# PsonoConsole Development Environment Activation Script
 # This script activates the virtual environment and sets up the development environment
 
-echo "🚀 Activating ServerWatch Development Environment..."
+echo "🚀 Activating PsonoConsole Development Environment..."
 
 # Check if virtual environment exists
 if [ ! -d ".venv" ]; then
@@ -17,7 +17,7 @@ fi
 source .venv/bin/activate
 
 # Check if dependencies are installed
-if ! python -c "import serverwatch_analyzer" 2>/dev/null; then
+if ! python -c "import psono_console" 2>/dev/null; then
     echo "📦 Installing dependencies..."
     pip install --upgrade pip
     pip install -e ".[dev]"
@@ -28,11 +28,11 @@ fi
 echo "🔍 Verifying installation..."
 python -c "
 import sys
-import serverwatch_analyzer
+import psono_console
 print(f'✅ Python: {sys.version}')
 print(f'✅ Virtual Environment: {sys.prefix}')
-print(f'✅ ServerWatch Analyzer: {serverwatch_analyzer.__version__}')
-print(f'✅ Package location: {serverwatch_analyzer.__file__}')
+print(f'✅ PsonoConsole: {psono_console.__version__}')
+print(f'✅ Package location: {psono_console.__file__}')
 "
 
 # Setup pre-commit hooks if not already installed

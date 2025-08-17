@@ -3,79 +3,79 @@
 
 version: 2
 updates:
-    # GitHub Actions dependencies
-    - package-ecosystem: "github-actions"
-      directory: "/"
-      schedule:
-          interval: "weekly"
-          day: "monday"
-          time: "09:00"
-          timezone: "Europe/Berlin"
-      target-branch: "develop"
-      labels:
-          - "dependencies"
-          - "github-actions"
-      commit-message:
-          prefix: "chore(deps)"
-          prefix-development: "chore(deps-dev)"
-      open-pull-requests-limit: 5
+  # GitHub Actions dependencies
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Berlin"
+    target-branch: "develop"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    open-pull-requests-limit: 5
 
-    # Python dependencies (pyproject.toml based)
-    - package-ecosystem: "pip"
-      directory: "/"
-      schedule:
-          interval: "weekly"
-          day: "monday"
-          time: "10:00"
-          timezone: "Europe/Berlin"
-      target-branch: "develop"
-      labels:
-          - "dependencies"
-          - "python"
-      commit-message:
-          prefix: "chore(deps)"
-          prefix-development: "chore(deps-dev)"
-      open-pull-requests-limit: 10
-      allow:
-          - dependency-type: "direct"
-          - dependency-type: "indirect"
-      groups:
-          testing:
-              patterns:
-                  - "pytest*"
-                  - "*test*"
-              update-types:
-                  - "minor"
-                  - "patch"
-          linting:
-              patterns:
-                  - "black"
-                  - "isort"
-                  - "flake8"
-                  - "pylint"
-                  - "mypy"
-                  - "bandit"
-              update-types:
-                  - "minor"
-                  - "patch"
-          dev-tools:
-              patterns:
-                  - "pre-commit"
-              update-types:
-                  - "minor"
-                  - "patch"
+  # Python dependencies (pyproject.toml based)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Europe/Berlin"
+    target-branch: "develop"
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    open-pull-requests-limit: 10
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    groups:
+      testing:
+        patterns:
+          - "pytest*"
+          - "*test*"
+        update-types:
+          - "minor"
+          - "patch"
+      linting:
+        patterns:
+          - "black"
+          - "isort"
+          - "flake8"
+          - "pylint"
+          - "mypy"
+          - "bandit"
+        update-types:
+          - "minor"
+          - "patch"
+      dev-tools:
+        patterns:
+          - "pre-commit"
+        update-types:
+          - "minor"
+          - "patch"
 
-    # DevContainer dependencies
-    - package-ecosystem: "docker"
-      directory: "/.devcontainer"
-      schedule:
-          interval: "monthly"
-          time: "11:00"
-          timezone: "Europe/Berlin"
-      target-branch: "develop"
-      labels:
-          - "dependencies"
-          - "devcontainer"
-      commit-message:
-          prefix: "chore(deps)"
-      open-pull-requests-limit: 2
+  # DevContainer dependencies
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "monthly"
+      time: "11:00"
+      timezone: "Europe/Berlin"
+    target-branch: "develop"
+    labels:
+      - "dependencies"
+      - "devcontainer"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 2
